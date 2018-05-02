@@ -1,5 +1,5 @@
-To visualize CoNLL-U sentences, we use the =conllu-visualize=
-subpackage. The function =tree-sentence= receives an instance of a
+To visualize CoNLL-U sentences, we created a =conllu-visualize=
+package. The function =tree-sentence= receives an instance of a
 sentence object and (optionally) an output stream, and outputs to the
 stream the sentence's metadata and its tree structure:
 
