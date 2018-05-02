@@ -1,4 +1,4 @@
-We have already a rudimentary query language inspired by http://bionlp.utu.fi/searchexpressions-new.html. Queries are submitted to a list of sentences and should return the sentences that satisfy the query. 
+We have already a rudimentary query language inspired by [[http://bionlp.utu.fi/searchexpressions-new.html]]. Queries are submitted to a list of sentences and should return the sentences that satisfy the query. 
 
 #+BEGIN_SRC lisp
   (query '(nsubj (advcl (and (upostag "VERB") (lemma "correr"))
