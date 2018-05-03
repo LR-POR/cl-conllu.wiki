@@ -1,2 +1,2 @@
 
-See pages on the left with some initial documentation of the lib.
+See pages on the right with some initial documentation of the lib.
