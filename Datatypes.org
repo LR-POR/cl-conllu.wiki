@@ -27,7 +27,8 @@ The =tokens= are the list of tokens that together form the sentence,
 and they are themselves instances of the =token= class.
 
 The =mtokens= (meta-tokens) are also instances of their own =mtoken=
-class, and they are used for multiword tokens (vámonos = vamos + nos).
+class, and they are used for multiword tokens (e.g. /vámonos/ = /vamos/ + /nos/).
+
 
 ** Tokens
 
