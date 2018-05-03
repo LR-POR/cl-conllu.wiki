@@ -54,3 +54,4 @@ in the CoNLL-U format's sentences, that is:
           head-deprel pairs.
 - MISC :: Any other annotation.
 
+Besides, =token= objects which were defined as element of =tokens= for a =sentence= object have defined a property =sentence= which refers to this =sentence= object.
