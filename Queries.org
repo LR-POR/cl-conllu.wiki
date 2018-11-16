@@ -1,10 +1,10 @@
 We have already a rudimentary query language inspired by [[http://bionlp.utu.fi/searchexpressions-new.html][dep_search query language]]. Queries are submitted to a list of sentences and should return the sentences that satisfy the query. 
 
 #+BEGIN_SRC lisp
-  (query '(nsubj (advcl (and (upostag "VERB") (lemma "correr"))
-			(upostag "VERB" )) 
-		 (upostag "PROP"))
-	  *sents*)
+(write-conllu-to-stream  
+		 (query '(advmod (upostag "ADJ") (upostag "PROPN")) 
+			(read-conllu "/Users/ar/work/UD_Portuguese-Bosque/documents/")))
 #+END_SRC
 
-We are still working to improve this query support.
+In this query above, we list all sentences that have a token `PROPN` with pointing to a token `ADJ` by the relation `advmod` (head is the `ADJ`).
+
