@@ -3,7 +3,7 @@ We have already a rudimentary query language inspired by [[http://bionlp.utu.fi/
 #+BEGIN_SRC lisp
 (write-conllu-to-stream  
 		 (query '(advmod (upostag "ADJ") (upostag "PROPN")) 
-			(read-conllu "/Users/ar/work/UD_Portuguese-Bosque/documents/")))
+			(read-conllu "documents/")))
 #+END_SRC
 
 In this query above, we list all sentences that have a token `PROPN` with pointing to a token `ADJ` by the relation `advmod` (head is the `ADJ`).
