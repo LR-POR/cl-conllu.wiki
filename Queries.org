@@ -6,5 +6,5 @@ We have already a rudimentary query language inspired by [[http://bionlp.utu.fi/
 			(read-conllu "documents/")))
 #+END_SRC
 
-In this query above, we list all sentences that have a token `PROPN` with pointing to a token `ADJ` by the relation `advmod` (head is the `ADJ`).
+In this query above, we list all sentences that have a token `PROPN` with pointing to a token `ADJ` by the relation `advmod` (head is the `ADJ`). Note that files are read from the `documents` repository. See read and write functions.
 
