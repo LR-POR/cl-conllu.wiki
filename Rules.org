@@ -1,0 +1,71 @@
+* Rules 
+
+The main function is:
+
+: (conllu.edit:conlluedit sentences tranformations)
+
+O argumento /sentences/ é uma lista de objetos da classe cl-conllu:sentence. Obs: A função não retorna valor, mas altera os objetos sentence.
+
+O argumento /tranformations/ é uma lista de /transformações/, em que cada tranformation é uma lista com definições, relações e ações.
+
+#+begin_src lisp
+transformations :=  (transformation ...) 
+transformation  :=  (definitions relations actions)
+
+definition := (criterias ...)
+criteria   := ((OP field value) ...)
+#+end_src
+
+(*TODO*: terminar grammar)
+	
+/Definitions/ lista de /definition/, em que cada uma é a descrição dos tokens a serem correspondidos usando seus respectivos campos.
+
+: ((= form "Boom") (= id 1))
+
+A expressão ~(= form "Boom")~ selecionar tokens com form igual a "Boom". A expressão ~(= id 1)~ selecionar tokens com id igual a 1. Vários critérios para um único token podem serem especificados com sub-listas. 
+
+: (((= form "Boom") (= upostag "VERB")) (= id "1")) 
+
+Para os critérios, além do operador de igualdade, ~=~, dois outros operadores são permitidos. Expressões regulares podem serem utilizadas com o operador =~= e o operador de negação ~not~.
+
+: (~ upostag ".*")
+: (not (= id 4))
+
+A lista /relation/, em que cada uma define o relacionamento que dois tokens devem possuir. Refere-se a cada token em definitions com o número de sua posição. No exemplo abaixo, os tokens =1= e =2= devem ter duas relações entre eles:
+
+: ((= 1 2 form form) (distance 1 2 1 10))
+
+Equivalência: os valores dos campos dos tokens especificados devem serem iguais. No exemplo abaixo, o form do token 1 deve ser igual ao valor upostag do token 2.
+
+: (= 1 2 form upostag) 
+
+Podemos usar a forma ~(> 1 2 3 ...)~ para ~((= 1 2 head id) (= 2 3 head id) ...)~.
+
+A /distância/ especifica a distância entre dois tokens pela suas diferenças de ids. Abaixo, a distância do token 1 para o token 2 deve estar entre 1 (min) e 10 (max). Os valores min e max são opcionais, o valor padrão do min é 1 e o valor padrão do max é o valor de min.
+
+: (distance 1 2 1 10)
+
+Critério negativo: =not=.
+
+: (not (= 1 2 form upostag)) 
+: (not (distance 1 2 1 10))
+
+A lista de expressões /action/, em que cada uma representa as alterações a serem feitas aos tokens que cumpriram as definitions e relations.
+
+: ((set 1 form "Super") (set 2 id 10))
+
+A expressão ~(set 1 form "Super")~ alterar o valor do form do token 1 para "Super". A expressão ~(set 2 id 2)~ alterar o valor do id do token 2 para 2. Também é possível aplicar uma função ao valor do campo do token.
+
+: (set 2 upostag #'(lambda (string) ...)) 
+
+A função lambda irá receber um argumento, o valor do campo ~upostag~ do token ~2~ e irá alterar o valor do campo com o resultado retornado pela função. Também podemos basear valor a ser definido em outro token. No exemplo abaixo, a ação irá lterar o valor do form do token 1 para o valor da upostag do token 2.
+
+: (set 1 2 form upostag) 
+
+Uma forma abreviada ~(> 1 2 3 ...)~ para dizermos que  ~((set 1 2 head id) (set 2 3 head id) ...)~.
+
+Temos ainda a função ~last~, que  sinaliza que, se essa transformation realizou alterações na sentence com sucesso, transformations posteriores não serão aplicadas a essa sentence.
+       
+: ((set 2 form "oi") ... (last))
+
+(*TODO*: descrever o workflow para que a sentença acima faça sentido.)
