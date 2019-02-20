@@ -1,5 +1,3 @@
-* Rules 
-
 The main function is:
 
 : (conllu.edit:conlluedit sentences tranformations)
