@@ -14,9 +14,10 @@ definition := (filter*)
 filter     := (OP field value) | (not filter)
 OP         := ~ | = 
 
-relation   := (= id id field field) | (distance id id min max) | (< id id ...) | (not relation)
-action     := (set id field value) | (set id id field field) | (set id field lambda-form) | last
-
+relation   := (= id id field field) | (distance id id min max) 
+              | (< id id ...) | (not relation)
+action     := (set id field value) | (set id id field field) 
+              | (set id field lambda-form) | last
 #+end_src
 
 (*TODO*: terminar grammar. definições, relacions ou actions podem ser nil?)
