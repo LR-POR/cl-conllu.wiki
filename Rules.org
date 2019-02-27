@@ -73,3 +73,63 @@ Temos ainda a função ~last~, que  sinaliza que, se essa transformation realizo
 : ((set 2 form "oi") ... (last))
 
 (*TODO*: descrever o workflow para que a sentença acima faça sentido.)
+
+** Exemplos
+
+```
+(conllu.editor:conlluedit *sents* '((rule
+                                     :vars ((~ form "[Éé]")
+                                            (= form "de")
+                                            (= lemma "ele"))
+                                     :rels ((> 3 1)
+                                            (> 3 2))
+                                     :acts ((> 2 3)
+                                            (> 1 2)
+                                            (set 3 1 form form)))))
+
+(conllu.editor:conlluedit *sents* '((rule
+                                     :vars ((~ form ".*")
+                                            (~ form ".*")
+                                            (~ form ".*")
+                                            (~ form ".*")
+                                            (~ form ".*"))
+                                     :rels ((> 1 2 3 4 5))
+                                     :acts ((> 5 4 3 2 1)))))
+```
+
+A função retorna o que foi realizado de alterações nas sentenças:
+
+```
+((sentece-id
+  (rule-index
+   ((token-id token-field old-value new-value)
+    ...))
+  ...)
+ ...)
+```
+
+Exemplos:
+
+```
+(("CF892-3"
+  (1
+   ((3 CL-CONLLU:HEAD "0" 2))
+   ((2 CL-CONLLU:HEAD "3" 1))
+   ((3 FORM "ele" "É")))))
+
+(("CF893-2"
+  (1
+   ((19 CL-CONLLU:HEAD "16" 18)
+    (19 CL-CONLLU:HEAD "16" 18)
+    (19 CL-CONLLU:HEAD "16" 18)
+    (19 CL-CONLLU:HEAD "16" 18))
+   ((16 CL-CONLLU:HEAD "8" 19))
+   ((8 CL-CONLLU:HEAD "6" 16))
+   ((6 CL-CONLLU:HEAD "0" 8))))
+ ("CF892-3"
+  (1
+   ((17 CL-CONLLU:HEAD "14" 16))
+   ((14 CL-CONLLU:HEAD "6" 17))
+   ((6 CL-CONLLU:HEAD "3" 14))
+   ((3 CL-CONLLU:HEAD "0" 6)))))
+```
