@@ -2,7 +2,7 @@ The main function is:
 
 : (conllu.edit:conlluedit sentences tranformations)
 
-O argumento /sentences/ é uma lista de objetos da classe cl-conllu:sentence. O argumento /tranformations/ é uma lista de /transformações/, em que cada tranformation é uma lista com definições, relações e ações. A função retorna uma lista indicando as alterações realizadas (vide exemplo).
+O argumento /sentences/ é uma lista de objetos da classe cl-conllu:sentence. O argumento /tranformations/ é uma lista de /transformações/, em que cada tranformation é uma lista com definições, relações e ações. A função retorna uma lista indicando as alterações realizadas (vide exemplo). Os objectos sentenças passados para a função  são alterados, não são criadas cópias.
 
 #+begin_src lisp
 transformations :=  (transformation ...) 
