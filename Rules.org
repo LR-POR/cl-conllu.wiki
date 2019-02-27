@@ -74,7 +74,9 @@ Temos ainda a função ~last~, que  sinaliza que, se essa transformation realizo
 
 (*TODO*: descrever o workflow para que a sentença acima faça sentido.)
 
-** Exemplos
+** Exemplo
+
+Uma ou mais regras podem ser passadas para a função juntamente com a lista de sentenças a serem examinadas:
 
 ```
 (conllu.editor:conlluedit *sents* '((rule
@@ -85,9 +87,8 @@ Temos ainda a função ~last~, que  sinaliza que, se essa transformation realizo
                                             (> 3 2))
                                      :acts ((> 2 3)
                                             (> 1 2)
-                                            (set 3 1 form form)))))
-
-(conllu.editor:conlluedit *sents* '((rule
+                                            (set 3 1 form form)))
+				    (rule
                                      :vars ((~ form ".*")
                                             (~ form ".*")
                                             (~ form ".*")
