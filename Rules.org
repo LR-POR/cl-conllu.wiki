@@ -79,8 +79,6 @@ Temos ainda a função ~last~, que  sinaliza que, se essa transformation realizo
 Uma ou mais regras podem ser passadas para a função juntamente com a lista de sentenças a serem examinadas:
 
 ```
-CL-CONLLU> (defvar sents (cl-conllu:read-conllu #P"/Users/ar/work/ud-bosque/documents/"))
-SENTS
 CL-CONLLU> (conllu.editor:conlluedit sents '((rule
 					      :vars ((~ form "[Éé]")
 						     (= form "de")
