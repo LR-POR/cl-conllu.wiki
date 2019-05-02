@@ -129,7 +129,8 @@ Transformation 2 changed 4 tokens of Sentenca CF892-3
 A função retorna o que foi realizado de alterações nas sentenças:
 
 ```
-((sentece-id
+((errors) 
+ (sentece-id
   (rule-index
    ((token-id token-field old-value new-value)
     ...))
